@@ -12,6 +12,10 @@
   - 決まりの検査：`add-diagnostic` スキルが前提とする固定のレイアウトの決まりが守られているか。決まりは、agent-plugins の `plugins/roslyn-analyzer/skills/add-diagnostic/references/` にある。こちらが主な目的である。
   - 一般的な検査：Roslyn アナライザーが一般に守るべきルールのうち、標準で検査されないもの。
 
+2 種類の検査は、診断のカテゴリを分け、どちらも既定で有効にする。決まりに従わないリポジトリでは、`.globalconfig` の `dotnet_analyzer_diagnostic.category-<カテゴリ>.severity = none` で、決まりの検査をまとめて無効にする。
+
+診断の ID の接頭辞は `AMA` とする。
+
 「標準では報告なし」と書いたものは、違反例を `Microsoft.CodeAnalysis.Analyzers` 5.13.0 でビルドして確かめた（2026-12-30）。書いていないものは、作る前に確かめる。
 
 ## 決まりの検査
@@ -113,9 +117,3 @@ RS1032 と RS1033 は、`Resources.ja.resx` に規則に反する文字列があ
 2. 一般的な検査のうち、引数の数、属性の付け忘れ、初期化していない `ImmutableArray<T>`。欠陥だとはっきり言えるためである。
 
 処理の流れや型の中身を追う必要があるもの（サプレッサーの ID の確認、`AddSource` のファイル名、ジェネレーターの状態、途中の値の比較、`CreateSyntaxProvider` の使い方）は、誤検出しやすいので後にする。
-
-## 未決
-
-- 既定で有効にする範囲。次の 2 つの案がある。
-  - 決まりの検査は、`.editorconfig` のオプションで選んだときだけ有効にする。
-  - 決まりの検査と一般的な検査のカテゴリを分け、どちらも既定で有効にする。決まりに従わないリポジトリでは、`.globalconfig` の `dotnet_analyzer_diagnostic.category-<カテゴリ>.severity = none` で、決まりの検査をまとめて無効にする。
