@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="DiagnosticIdShouldFollowFormatTitle" xml:space="preserve">
+    <value>Diagnostic ID should follow the ID format</value>
+  </data>
+  <data name="DiagnosticIdShouldFollowFormatMessage" xml:space="preserve">
+    <value>Diagnostic ID '{0}' should consist of a prefix of two to six uppercase letters, a category number from 1 to 99, and a three-digit number from 001</value>
+    <comment>{0} is the value of the diagnostic ID.</comment>
+  </data>
+  <data name="DiagnosticIdShouldFollowFormatDescription" xml:space="preserve">
+    <value>The number of a diagnostic ID stands for the category and the position of the rule in it, and an ID cannot be changed once it has shipped. Use an ID such as 'ABC1001' or 'ABC10001'.</value>
+  </data>
+</root>
