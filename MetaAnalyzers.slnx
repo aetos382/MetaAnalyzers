@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Sources/">
+    <Project Path="Sources/Aetos.MetaAnalyzers/Aetos.MetaAnalyzers.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="Tests/Aetos.MetaAnalyzers.Tests/Aetos.MetaAnalyzers.Tests.csproj" />
+  </Folder>
+</Solution>
