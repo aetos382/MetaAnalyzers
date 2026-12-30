@@ -2,21 +2,7 @@
 
 実装する検査と、実装を検討する検査の一覧。実装したものは、この文書から消す。
 
-## 範囲
-
-`Microsoft.CodeAnalysis.Analyzers` を補完する NuGet パッケージにする。
-
-- 検査するのは、1 つのコンパイルから見えるものだけにする。複数のプロジェクトにまたがるものは、aetos382/agent-plugins の `roslyn-analyzer` プラグインの補助ツールなどに任せる。
-- `Microsoft.CodeAnalysis.Analyzers` が既に報告するものは検査しない。
-- 検査は、次の 2 種類に分ける。
-  - 決まりの検査：`add-diagnostic` スキルが前提とする固定のレイアウトの決まりが守られているか。決まりは、aetos382/agent-plugins の [`add-diagnostic` スキルの参照文書](https://github.com/aetos382/agent-plugins/tree/main/plugins/roslyn-analyzer/skills/add-diagnostic/references)にある。こちらが主な目的である。
-  - 一般的な検査：Roslyn アナライザーが一般に守るべきルールのうち、標準で検査されないもの。
-
-2 種類の検査は、診断のカテゴリを分け、どちらも既定で有効にする。決まりに従わないリポジトリでは、`.globalconfig` の `dotnet_analyzer_diagnostic.category-<カテゴリ>.severity = none` で、決まりの検査をまとめて無効にする。
-
-決まりの検査は、自動生成と判別されるコードも対象にする。決まりでは、対象のファイルを生成しないので、例外を設けない。一般的な検査は、自動生成のコードを対象にしない。報告されても、使う人が直せないことが多いためである。
-
-診断の ID の接頭辞は `AMA` とする。
+検査の種類と、検査を作るときの決まりは [CLAUDE.md](CLAUDE.md) にある。
 
 「標準では報告なし」と書いたものは、違反例を `Microsoft.CodeAnalysis.Analyzers` 5.13.0 でビルドして確かめた（2026-12-30）。書いていないものは、作る前に確かめる。
 

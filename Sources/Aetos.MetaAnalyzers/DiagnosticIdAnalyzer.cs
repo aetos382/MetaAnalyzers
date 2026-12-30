@@ -47,9 +47,7 @@ public sealed class DiagnosticIdAnalyzer : DiagnosticAnalyzer
 
         context.EnableConcurrentExecution();
 
-        // 決まりでは DiagnosticIds.cs を生成しないので、自動生成と判別されるファイルも例外にせずに検査する。
-        context.ConfigureGeneratedCodeAnalysis(
-            GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
+        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.None);
 
         context.RegisterSyntaxNodeAction(AnalyzeField, SyntaxKind.FieldDeclaration);
     }
